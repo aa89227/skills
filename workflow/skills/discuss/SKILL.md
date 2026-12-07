@@ -10,7 +10,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.5"
+  version: "1.6"
 ---
 
 # Discussion Mode
@@ -27,8 +27,7 @@ Use the same execution contract for every discussion:
    into Given/When/Then.
 4. Resolve only consequential unknowns, preserve provenance, and stop when the material decision is
    stable.
-5. Report confirmed decisions, agent proposals, unresolved questions, and the next step in the
-   user's language.
+5. Follow the discussion-round and closing formats below. Write in the user's language.
 
 The agent MUST keep the discussion read-only except for the configured decision-record write. It
 MUST NOT turn a complete draft into a user-confirmed decision and MUST NOT continue asking questions
@@ -196,9 +195,26 @@ creates one of those consequences.
 
 ### Discussion output contract
 
-Use this English structure as the stable output template. The prose and headings in the actual
-response MAY be localized to the user's language; exact identifiers and machine-readable values
-remain unchanged.
+Use the user's language for prose and headings. Preserve exact identifiers and machine-readable values.
+
+#### Discussion rounds
+
+- Ask one focused question per round by default. Lead with the decision the user needs to make.
+  When the evidence supports a recommendation, give it with a one-sentence reason. Mention other
+  options or background only when they help the user make that decision.
+- After a clarification, state the resulting decision or remaining trade-off in one sentence. If
+  another material decision is needed, ask the next focused question in the same reply.
+- End a reply that needs input with `NEEDS_USER_INPUT` in `STATUS` and a brief instruction in
+  `NEXT_STEP` directing the user to the question above.
+
+> Should the import skip duplicate records?
+> I recommend skipping them to preserve users' edits.
+
+#### Closing summary
+
+Use the full summary only when closing the discussion or handing off a completed specification.
+Include a section only when it adds information. When the evidence supports a recommendation, state
+it and the trade-offs that affect the outcome. Give the handoff action in `NEXT_STEP`.
 
 ```text
 ## Discussion Summary
@@ -210,8 +226,6 @@ remain unchanged.
 ## Open Questions
 
 ## Alternatives Considered
-
-## Next Step
 ```
 
 Use `User-Confirmed Decisions` only for explicit user decisions. Put agent-completed routine choices
@@ -224,34 +238,19 @@ under `Proposed Defaults` or omit them when they do not affect the handoff.
    decision record needed for the other questions, without making changes.
 2. Resolve the decision-record policy and, when enabled, allocate the next record ID and create an
    initial `in-progress` record containing the request and current context.
-3. Summarize the current understanding, including constraints and consequential unknowns.
-4. Ask focused clarification questions only when their answers affect the decision.
+3. Identify the constraints and consequential unknowns that affect the current decision. Compare
+   viable approaches and their trade-offs, risks, and assumptions.
+4. Use the discussion-round format whenever user input is needed.
 5. After each material decision, rejected alternative, or consequential unresolved question,
    update the record in place. Keep the record concise and current rather than copying the chat
    transcript.
-6. Compare viable approaches and explain their trade-offs, risks, and assumptions.
-7. Recommend an approach when the available evidence supports one.
-8. Continue until no material decisions remain unresolved, or clearly mark the record as proposed,
+6. Continue until no material decisions remain unresolved, or clearly mark the record as proposed,
    deferred, no-decision, or abandoned.
 
 Before handing control back, verify that the primary representation is clear, each material item has
 provenance, consequential unresolved questions are explicit, and no implementation or external
 mutation was performed. If a specification draft is complete enough for handoff, provide the
 contract and representative semantic-variant examples instead of asking about every combination.
-
-Correct example:
-
-```text
-The parser library is an implementation choice, so I will select one that fits the repository.
-The persisted field meaning and compatibility behavior are requirement decisions, so I will ask
-about them only if the available evidence does not establish a safe default.
-```
-
-Incorrect example:
-
-```text
-Which class name, JSON library, and private helper method should the implementation use?
-```
 
 Use the runtime's structured user-input mechanism when helpful. Use it only to gather requirements
 or preferences, never to request implementation approval.
@@ -293,10 +292,10 @@ such as "go ahead" does not authorize implementation when it is part of a clarif
 After every answer to a clarification question:
 
 1. Update the current understanding.
-2. Explain the resulting decision or remaining trade-off.
-3. If recording is enabled, persist the updated decision record; make no other repository or
+2. If recording is enabled, persist the updated decision record; make no other repository or
    external changes.
-4. Stop after presenting the updated discussion state.
+3. Use the discussion-round format if a material decision still needs input. Otherwise, use the
+   closing summary.
 
 When the discussion reaches a stable conclusion, present the final proposed direction and end the
 response with `STATUS` followed by `NEXT_STEP`. Use `DISCUSSION_COMPLETE` for a discussion that
