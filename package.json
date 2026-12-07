@@ -1,8 +1,22 @@
 {
   "name": "aa89227-skills",
+  "version": "0.1.0",
   "private": true,
-  "description": "Reusable agent skills for Claude Code, Codex, and the pi coding agent.",
+  "description": "Reusable agent skills for Claude Code, Codex, OpenCode, and the Pi coding agent.",
   "keywords": ["pi-package"],
+  "exports": {
+    ".": "./opencode/index.mjs"
+  },
+  "files": [
+    "opencode/index.mjs",
+    "csharp-best-practices/skills/",
+    "git-operations/skills/",
+    "workflow/skills/",
+    "design-system/skills/"
+  ],
+  "dependencies": {
+    "yaml": "^2.8.2"
+  },
   "bin": {
     "workflow-review": "./workflow/skills/review/scripts/workflow-review"
   },

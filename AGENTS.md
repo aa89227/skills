@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository publishes the same reusable skills through Claude Code and Codex plugin formats, and exposes the plugin skill directories as a Pi coding agent package.
+This repository publishes the same reusable skills through Claude Code, Codex, and OpenCode plugin formats and as a Pi coding agent package.
 
 ## Project Overview
 
@@ -27,7 +27,8 @@ ambiguous or conflicting, or exact wording must be verified.
 
 ~~~
 skills/
-├── package.json             # Pi package manifest
+├── package.json               # Pi and OpenCode package manifest
+├── opencode/index.mjs         # OpenCode server plugin
 ├── .claude-plugin/
 │   └── marketplace.json       # Claude Code marketplace index
 ├── .agents/
@@ -60,6 +61,7 @@ Every plugin directory that supports both hosts keeps a paired manifest:
 | Claude Code | .claude-plugin/plugin.json | Claude Code plugin metadata and version |
 | Codex | .codex-plugin/plugin.json | Codex plugin metadata and version |
 | Pi coding agent | package.json (root) | Pi package manifest; `pi.skills` exposes plugin skill roots |
+| OpenCode | package.json (root) | Git-installable server plugin; the root export points to `opencode/index.mjs` |
 
 Keep the paired manifests aligned for the plugin name, supported skill set, and release version. A plugin version change must be applied to both manifests.
 
@@ -67,9 +69,17 @@ Keep the paired manifests aligned for the plugin name, supported skill set, and 
 
 The root `package.json` is the Pi package entrypoint. Its `pi.skills` array must list each plugin's `skills/` directory so `pi install git:github.com/aa89227/skills` exposes the same source-of-truth skills. Keep paths relative to the repository root and update the array when a plugin skill root is added, removed, or renamed. Do not duplicate skills under `.pi/skills` or `.agents/skills`.
 
-Pi installs this repository as a Git package. It reads the root `package.json` `pi` manifest; it does not use the `version` fields in `.claude-plugin/plugin.json` or `.codex-plugin/plugin.json` to resolve the package. A root `package.json` `version` is not required for this Git install, so do not add a synthetic aggregate version solely for Pi. Keep plugin versions synchronized only for their Claude Code and Codex manifests.
+Pi installs this repository as a Git package. It reads `pi.skills` in the root `package.json` and resolves installation revisions through Git. The root `version` belongs to the OpenCode package. Keep each plugin's release version synchronized across its Claude Code and Codex manifests.
 
 `pi install git:github.com/aa89227/skills` is intentionally branch-based and not reproducibly pinned. To pin a Git tag or commit, use `pi install git:github.com/aa89227/skills@<tag-or-commit>`; Pi updates a pinned package without moving it to another ref. The unqualified source may move when the repository's default branch is updated. Pi writes personal installs to its agent settings by default; `-l`/`--local` opts into a project-local `.pi/settings.json`. Do not add `.pi/settings.json` merely to make this repository installable.
+
+## OpenCode Package
+
+`opencode plugin add github:aa89227/skills` installs the root Git package. The server plugin reads
+the same skill roots from `pi.skills` and registers them with OpenCode by unqualified skill ID.
+Keep every skill root in the `files` allowlist so Git package installation includes its references,
+scripts, and examples. Validate package changes with `npm pack --dry-run` and an install in a
+separate OpenCode project.
 
 ## Marketplace Indexes
 

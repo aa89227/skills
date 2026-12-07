@@ -1,13 +1,13 @@
 # Skills
 
-A personal collection of reusable skill plugins for Claude Code, Codex, and the pi coding agent.
+A personal collection of reusable skill plugins for Claude Code, Codex, OpenCode, and the Pi coding agent.
 
 > **⚠️ Personal Use Only**
 > This repository is maintained for my own use. If you find something useful, feel free to fork it. I make no guarantees about updates, maintenance, or breaking changes.
 
 ## About
 
-This repository contains reusable skill plugins for [Claude Code](https://claude.ai/code), Codex, and the pi coding agent, providing specialized knowledge and workflows for various development tasks.
+The skills provide specialized knowledge and workflows for software development and project delivery.
 
 ## Available Plugins
 
@@ -53,11 +53,33 @@ pi install git:github.com/aa89227/skills
 
 After installation, invoke a skill explicitly with `/skill:<skill-name>`, for example `/skill:ascii-flowchart`.
 
+## OpenCode
+
+Install the server plugin from GitHub using OpenCode V2 (tested with 2.4.5).
+
+```bash
+opencode plugin add github:aa89227/skills
+```
+
+This registers the same skills and supporting files as the other hosts. Mention a skill by its
+unqualified name in a prompt, for example `@ask` or `@discuss`. A skill already registered under
+the same ID keeps its existing definition.
+
+```bash
+opencode plugin update github:aa89227/skills
+opencode plugin remove github:aa89227/skills
+```
+
+To install a specific revision, append `#` and the full Git commit hash to `github:aa89227/skills`.
+The review workflow uses the bundled `workflow-review` launcher in OpenCode shell calls. Skills
+that integrate with external tools such as GitHub CLI, .NET, or HERDR still require those tools.
+
 ## Structure
 
 Each plugin follows this convention:
 ```
-package.json                 # Pi package manifest
+package.json                 # Pi and OpenCode package manifest
+opencode/index.mjs            # OpenCode server plugin
 plugin-name/
 ├── .claude-plugin/
 │   └── plugin.json      # Plugin manifest
