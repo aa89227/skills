@@ -10,7 +10,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.7"
+  version: "1.8"
 ---
 
 # Discussion Mode
@@ -49,6 +49,10 @@ requirement verbatim.
 
 Read [Kano](references/kano.md) when the user requests Kano analysis or when a feature scope or
 priority decision depends on how a target user group would react to having or missing that feature.
+
+Read [Product lifecycle](references/product-lifecycle.md) when the user or target project's
+instructions call for a lifecycle assessment, or when a decision about product scope, test coverage,
+or rollout depends on the product's market stage.
 
 ## Instruction Retention
 
