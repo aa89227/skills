@@ -10,7 +10,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.6"
+  version: "1.7"
 ---
 
 # Discussion Mode
@@ -46,6 +46,9 @@ only to enumerate routine variants or internal implementation choices.
 
 These representations may coexist in one discussion, but they should not repeat the same
 requirement verbatim.
+
+Read [Kano](references/kano.md) when the user requests Kano analysis or when a feature scope or
+priority decision depends on how a target user group would react to having or missing that feature.
 
 ## Instruction Retention
 
