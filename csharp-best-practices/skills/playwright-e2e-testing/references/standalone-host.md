@@ -168,7 +168,12 @@ public sealed class FeatureE2ETests(E2EAppFixture fixture)
     : IClassFixture<E2EAppFixture>
 {
     [Fact]
-    public async Task ShouldShowTheExpectedResult()
+    [System.ComponentModel.Description("""
+    Given: The feature is available
+    When: The user opens the feature page
+    Then: The page heading is visible
+    """)]
+    public async Task FeaturePageDisplaysHeading()
     {
         await using var context = await fixture.NewContextAsync();
         var page = await context.NewPageAsync();

@@ -11,7 +11,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "2.3"
+  version: "2.4"
   tags: ["testing", "playwright", "testcontainers", "webapplicationfactory", "aspire", "e2e", "xunit", "visual-regression"]
 ---
 
@@ -324,7 +324,8 @@ TESTCONTAINERS_RYUK_DISABLED=true
 ## Test class patterns by hosting mode
 
 Read [BDD scenarios](../test-conventions/references/bdd.md) when writing or reviewing browser
-scenarios. Use its UI example to decide when an interaction belongs in the scenario.
+scenarios. Follow the [shared test conventions](../test-conventions/SKILL.md#framework-mapping)
+for the scenario method name and separate xUnit `[Description]`.
 
 ### Standalone mode: assembly infrastructure + class fixture
 
@@ -340,7 +341,12 @@ database while keeping parallel test classes isolated.
 public sealed class MyFeatureE2ETests(AspireFixture fixture)
 {
     [Fact]
-    public async Task ShouldDisplayEmptyStateWhenNoData()
+    [System.ComponentModel.Description("""
+    Given: No items exist
+    When: The user opens the item list
+    Then: The page shows that no items were found
+    """)]
+    public async Task EmptyItemListDisplaysEmptyState()
     {
         // Arrange
         await fixture.ResetDatabaseAsync();
@@ -356,7 +362,12 @@ public sealed class MyFeatureE2ETests(AspireFixture fixture)
     }
 
     [Fact]
-    public async Task ShouldCreateItemSuccessfully()
+    [System.ComponentModel.Description("""
+    Given: The item list is open
+    When: The user creates an item named Test Item
+    Then: Test Item is visible on the page
+    """)]
+    public async Task NewItemIsVisibleAfterCreation()
     {
         // Arrange
         await fixture.ResetDatabaseAsync();
@@ -412,7 +423,12 @@ public sealed class MyFeatureE2ETests : IClassFixture<AspireFixture>, IAsyncLife
     }
 
     [Fact]
-    public async Task ShouldDisplayEmptyStateWhenNoData()
+    [System.ComponentModel.Description("""
+    Given: No items exist
+    When: The user opens the item list
+    Then: The page shows that no items were found
+    """)]
+    public async Task EmptyItemListDisplaysEmptyState()
     {
         await _page.GotoAsync("/items");
         await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -473,21 +489,17 @@ var appHost = await DistributedApplicationTestingBuilder
 Per-test stub setup (in each test method):
 
 ```csharp
-[Fact]
-public async Task ShouldHandleExternalApiResponse()
-{
-    fixture.WireMock.Reset();
-    fixture.WireMock.Given(
-        Request.Create().WithPath("/api/external/resource").UsingGet())
-        .RespondWith(
-            Response.Create().WithStatusCode(200)
-                .WithHeader("Content-Type", "application/json")
-                .WithBody("""{"items": []}"""));
+// Arrange
+fixture.WireMock.Reset();
+fixture.WireMock.Given(
+    Request.Create().WithPath("/api/external/resource").UsingGet())
+    .RespondWith(
+        Response.Create().WithStatusCode(200)
+            .WithHeader("Content-Type", "application/json")
+            .WithBody("""{"items": []}"""));
 
-    await using var context = await fixture.NewContextAsync();
-    var page = await context.NewPageAsync();
-    // ...
-}
+await using var context = await fixture.NewContextAsync();
+var page = await context.NewPageAsync();
 ```
 
 ## Auth Mocking

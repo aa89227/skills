@@ -11,16 +11,15 @@ When reviewing test code, you **must** use the Todo tool or create a checklist f
 
 ### Test Declaration and BDD Metadata
 - [ ] NUnit uses `[Test]`; xUnit uses `[Fact]` or `[Theory]`
-- [ ] NUnit: every `[Test]` method has a `[Description]` attribute
-- [ ] NUnit: `[Description]` content follows Given/When/Then format
-- [ ] xUnit: method name clearly expresses the Given/When/Then scenario
+- [ ] Every test method has a separate `[Description]` using the attribute from the framework mapping
+- [ ] `[Description]` contains the human-readable Given/When/Then scenario
 - [ ] Given describes the initial state and preconditions
 - [ ] When describes the domain action or event that triggers the behavior
 - [ ] UI interactions appear in the scenario when the interaction itself is part of the expected behavior
 - [ ] Then describes an expected outcome observable by the actor or caller
 
 ### Method Naming
-- [ ] Method name is a scenario description using domain language
+- [ ] Method name is a concise scenario summary in domain language for either framework
 
 ### Method Structure
 - [ ] Method body contains `// Arrange`, `// Act`, `// Assert` section comments

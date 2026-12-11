@@ -2,6 +2,8 @@
 
 行為驅動開發（Behavior-Driven Development，BDD）用具體例子幫助業務、開發與測試人員對預期行為取得共識。先一起釐清規則與例外，再用 Given／When／Then 記錄能驗證規則的例子，最後用測試自動驗證。 [Dan North 的 BDD 介紹](https://dannorth.net/blog/introducing-bdd/) · [Cucumber 的 BDD 說明](https://cucumber.io/docs/bdd/)
 
+在 NUnit 和 xUnit 裡，方法名稱是簡短的情境名稱，例如 `CancelPaidUnshippedOrderStartsRefund`。完整的 Given／When／Then 放在方法上方獨立的 `[Description]`，方便人讀懂測試要驗證什麼。 [測試框架對照](../SKILL.md#framework-mapping)
+
 ## 選擇情境的描述層級
 
 | 欄位 | 要寫的內容 |

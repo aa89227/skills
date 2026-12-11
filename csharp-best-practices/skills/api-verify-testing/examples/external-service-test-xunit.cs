@@ -40,6 +40,11 @@ using VerifyTests;
 public sealed class OrderNotificationTest(TestServer server) : ApiTestBase(server)
 {
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: An order contains two laptops and the SMS provider is available
+    When: The order is marked as shipped
+    Then: The update succeeds and the SMS provider receives one request with the shipment details
+    """)]
     public async Task ShipmentNotificationSendsCorrectSmsBody()
     {
         // Arrange
@@ -59,6 +64,11 @@ public sealed class OrderNotificationTest(TestServer server) : ApiTestBase(serve
     }
 
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: An order exists and the payment provider can process its refund
+    When: The order is deleted
+    Then: The deletion succeeds and the payment provider receives a POST with an API-key header
+    """)]
     public async Task RefundRequestIncludesApiKeyHeader()
     {
         // Arrange
@@ -78,6 +88,11 @@ public sealed class OrderNotificationTest(TestServer server) : ApiTestBase(serve
     }
 
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: An order exists and the SMS provider is unavailable
+    When: The order is marked as shipped
+    Then: The shipment update succeeds
+    """)]
     public async Task SmsServiceUnavailableDoesNotBlockOrder()
     {
         // Arrange
@@ -93,6 +108,11 @@ public sealed class OrderNotificationTest(TestServer server) : ApiTestBase(serve
     }
 
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: An order exists
+    When: The order is cancelled
+    Then: The cancellation succeeds and no SMS request is sent
+    """)]
     public async Task CancelledOrderDoesNotSendSms()
     {
         // Arrange

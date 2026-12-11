@@ -9,6 +9,9 @@ When reviewing API integration test code, you **must** use the Todo tool or crea
 - [ ] New projects without a convention explicitly choose NUnit or xUnit before scaffolding
 - [ ] Only the selected framework's test attributes, lifecycle, assertions, and Verify adapter are used
 
+### Test Scenarios
+- [ ] The method name and separate Given/When/Then description follow the [shared test conventions](../../test-conventions/SKILL.md#framework-mapping)
+
 ### Infrastructure
 - [ ] Test class inherits from `ApiTestBase`
 - [ ] No manual auth header handling (auto-attached by TestServer)

@@ -1,6 +1,6 @@
 {
   "name": "csharp-best-practices",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "description": "C# 14/.NET 10 baseline with conditional non-preview C# 15/.NET 11 best practices, plus dotnet CLI skills.",
   "author": {
     "name": "aa89227",

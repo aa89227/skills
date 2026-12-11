@@ -55,7 +55,12 @@ Save the video before disposing the context. Use `TestContext.Current.TestMethod
 public sealed class MyFeatureE2ETests(E2EFixture fixture)
 {
     [Fact]
-    public async Task ShouldCreateItemSuccessfully()
+    [System.ComponentModel.Description("""
+    Given: The user has opened the item list
+    When: The user creates an item
+    Then: The item appears in the list
+    """)]
+    public async Task NewItemAppearsInItemList()
     {
         await fixture.ResetDatabaseAsync();
         await using var context = await fixture.NewContextAsync();

@@ -10,7 +10,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.3"
+  version: "1.4"
   tags: ["testing", "api", "verify", "snapshot", "integration-test", "nunit", "xunit"]
 ---
 
@@ -301,6 +301,11 @@ Rules:
 public sealed class FeatureNameAcceptanceTest(TestServer server) : ApiTestBase(server)
 {
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: Some precondition
+    When: Some action
+    Then: Expected result
+    """)]
     public async Task ShouldReturnExpectedResultWhenConditionMet()
     {
         // Arrange
@@ -332,7 +337,7 @@ file static class When
 Rules:
 - Test class: `sealed`, inherits `ApiTestBase(server)` with primary constructor.
 - `[Fact]` marks test methods; use `[Theory]` for parameterized tests.
-- No `[Description]` equivalent — use descriptive method names for BDD intent.
+- Use `System.ComponentModel.DescriptionAttribute` for the human-readable BDD scenario.
 - `file static class Given / When / Then` — identical to NUnit.
 - `[Collection<ApiCollection>]` inherited from `ApiTestBase` — no need to repeat.
 
@@ -544,7 +549,7 @@ Assert.Empty(Server.SmsHandler.Requests);
 | **Verify JSON** | `await VerifyJsonSnapshotAsync(json, "Feature.Scenario")` |
 | **Verify object** | `await Verify(object)` |
 | **Snapshot name** | `"FeatureName.ScenarioDescription"` |
-| **Test method name** | `ShouldYWhenX()` |
+| **Test method name** | Concise scenario summary in domain language |
 | **Shared setup** | `await Server.CreateSomeResource()` (TestHelper extension) |
 | **DI access** | `Server.GetRequiredService<T>()` |
 | **File upload** | `TestHelper.PrepareUploadFile("fileName")` |
@@ -571,7 +576,7 @@ Assert.Empty(Server.SmsHandler.Requests);
 |---|---|
 | **Base class** | `class MyTest(TestServer s) : ApiTestBase(s)` |
 | **Test attribute** | `[Fact]` / `[Theory]` |
-| **BDD description** | Descriptive method naming (no attribute) |
+| **BDD description** | `[System.ComponentModel.Description("""Given: … When: … Then: …""")]` |
 | **Per-test reset** | `IAsyncLifetime.InitializeAsync()` → `ValueTask` |
 | **Collection fixture** | `[CollectionDefinition]` + `ICollectionFixture<TestServer>` |
 | **Collection ref** | `[Collection<ApiCollection>]` (generic, type-safe) |

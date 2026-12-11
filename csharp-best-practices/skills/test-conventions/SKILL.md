@@ -9,7 +9,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.2"
+  version: "1.3"
   tags: ["testing", "conventions", "nunit", "xunit", "bdd", "best-practices"]
 ---
 
@@ -44,10 +44,10 @@ Before writing or scaffolding tests:
 
 - Read [BDD scenarios](references/bdd.md) when writing or reviewing behavior scenarios. Use domain
   language for the action or event in `When` and describe an observable outcome in `Then`.
-- Every test method **must** express its scenario in Given/When/Then form. NUnit uses a required
-  `[Description]`. xUnit expresses the scenario in a descriptive method name and may add searchable
-  traits.
-- Test method name is the **Scenario** summary in the domain language.
+- Name each test method after its **Scenario** using a concise summary in the domain language.
+- Add a separate `[Description]` with the human-readable Given/When/Then scenario to every test
+  method. Use `NUnit.Framework.DescriptionAttribute` for NUnit and
+  `System.ComponentModel.DescriptionAttribute` for xUnit. xUnit may also use searchable traits.
 - Inside the method, use `// Arrange`, `// Act`, `// Assert` comments to separate phases.
 
 ## Framework Mapping
@@ -55,7 +55,8 @@ Before writing or scaffolding tests:
 | Concern | NUnit | xUnit.net |
 |---|---|---|
 | Test declaration | `[Test]` | `[Fact]` or `[Theory]` |
-| Scenario metadata | `[Description("""...""")]` | Descriptive method name; optional `[Trait]` |
+| Scenario name | Descriptive method name | Descriptive method name |
+| Scenario description | `[NUnit.Framework.Description("""...""")]` | `[System.ComponentModel.Description("""...""")]` |
 | Per-test lifecycle | `[SetUp]` / `[TearDown]` when needed | Constructor or `IAsyncLifetime` when needed |
 | Assertions | `Assert.That(actual, Is.EqualTo(expected))` | `Assert.Equal(expected, actual)` |
 
@@ -71,7 +72,7 @@ And: The category contains two products
 When: Query the product list for that category
 Then: Should return two products
 """)]
-public async Task QueryProductListForCategory()
+public async Task CategoryProductListReturnsTwoProducts()
 {
     // Arrange
     var categoryId = await Server.CreateCategory();
@@ -88,14 +89,21 @@ public async Task QueryProductListForCategory()
 }
 ```
 
-### xUnit: method-name BDD format
+### xUnit: `[Description]` format
 
-xUnit has no built-in equivalent of NUnit's multiline `[Description]`. Keep the same BDD content
-in the method name and use `[Fact]` or `[Theory]`:
+Use `[Fact]` or `[Theory]` to declare the test, and put the Given/When/Then text in
+`System.ComponentModel.DescriptionAttribute`. `DisplayName` controls the runner's display label
+independently.
 
 ```csharp
 [Fact]
-public async Task QueryProductListForCategory_WhenCategoryHasTwoProducts_ReturnsTwoProducts()
+[System.ComponentModel.Description("""
+Given: A category exists in the system
+And: The category contains two products
+When: Query the product list for that category
+Then: Should return two products
+""")]
+public async Task CategoryProductListReturnsTwoProducts()
 {
     // Arrange
     var categoryId = await Server.CreateCategory();
@@ -116,8 +124,8 @@ public async Task QueryProductListForCategory_WhenCategoryHasTwoProducts_Returns
 
 When `Then` alone cannot clearly express what the test focuses on (e.g., complex responses, framework-level assertions), add a bullet list of **behavior-level** expectations:
 
-The example below uses NUnit's `[Description]`. For xUnit, omit the NUnit attributes and encode the
-same scenario in the test method name as shown in the xUnit example above.
+The example uses NUnit. For xUnit, use the corresponding attributes from the framework mapping
+and keep the same description text.
 
 ```csharp
 [Test]
@@ -157,8 +165,8 @@ Rules:
 
 When a test needs to verify a sequence of behaviors:
 
-The example below uses NUnit. For xUnit, use `[Fact]`, a descriptive method name, and the xUnit
-assertion API while retaining the repeated `// Act` and `// Assert` phases.
+The example uses NUnit. For xUnit, use the corresponding attributes and assertion API, retaining
+the scenario name, description text, and repeated `// Act` and `// Assert` phases.
 
 ```csharp
 [Test]
@@ -206,8 +214,8 @@ public async Task RemoveTagThenQueryShouldBeEmpty()
 1. **Framework is explicit** — preserve the repository convention or obtain the user's NUnit/xUnit
    choice before scaffolding a new test project.
 2. **Use the selected declaration** — `[Test]` for NUnit; `[Fact]`/`[Theory]` for xUnit.
-3. **Describe the scenario** — NUnit uses a mandatory `[Description]`; xUnit uses a descriptive
-   method name because it has no equivalent built-in multiline description attribute.
+3. **Name and describe the scenario** — use a concise scenario name for the method and a separate
+   `[Description]` for the full Given/When/Then text in both frameworks.
 4. **`// Arrange`, `// Act`, `// Assert`** — always present, in this order.
 5. **Multi-step**: repeat `// Act` and `// Assert` pairs when verifying sequential behaviors.
 6. **One scenario per test** — don't combine unrelated assertions.

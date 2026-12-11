@@ -38,6 +38,11 @@ using VerifyTests;
 public sealed class OrderApiVerifyTest(TestServer server) : ApiTestBase(server)
 {
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: A customer has placed two orders
+    When: The customer looks up their orders
+    Then: Both orders appear in the customer's order list
+    """)]
     public async Task QueryOrdersByCustomerId()
     {
         // Arrange
@@ -54,6 +59,13 @@ public sealed class OrderApiVerifyTest(TestServer server) : ApiTestBase(server)
     }
 
     [Fact]
+    [System.ComponentModel.Description("""
+    Given: An order exists
+    When: The order is marked as shipped
+    Then: The update succeeds
+    When: The customer looks up the order
+    Then: The order status is shipped
+    """)]
     public async Task UpdateOrderStatusThenQuery()
     {
         // Arrange
