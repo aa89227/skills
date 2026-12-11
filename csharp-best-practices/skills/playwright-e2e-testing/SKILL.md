@@ -11,7 +11,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "2.2"
+  version: "2.3"
   tags: ["testing", "playwright", "testcontainers", "webapplicationfactory", "aspire", "e2e", "xunit", "visual-regression"]
 ---
 
@@ -322,6 +322,9 @@ TESTCONTAINERS_RYUK_DISABLED=true
 ```
 
 ## Test class patterns by hosting mode
+
+Read [BDD scenarios](../test-conventions/references/bdd.md) when writing or reviewing browser
+scenarios. Use its UI example to decide when an interaction belongs in the scenario.
 
 ### Standalone mode: assembly infrastructure + class fixture
 

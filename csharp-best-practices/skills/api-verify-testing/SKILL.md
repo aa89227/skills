@@ -10,7 +10,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.2"
+  version: "1.3"
   tags: ["testing", "api", "verify", "snapshot", "integration-test", "nunit", "xunit"]
 ---
 
@@ -245,6 +245,9 @@ private async Task VerifyJsonSnapshotAsync(string json, string snapshotName)
 - xUnit does **not** need `[UsesVerify]` or `partial class`.
 
 ## Test Structure (use the selected framework branch)
+
+Read [BDD scenarios](../test-conventions/references/bdd.md) when writing or reviewing API behavior
+scenarios, including examples of the API's observable contract.
 
 ### NUnit branch
 

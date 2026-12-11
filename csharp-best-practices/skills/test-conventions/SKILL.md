@@ -9,7 +9,7 @@ description: |
 license: MIT
 metadata:
   author: aa89227
-  version: "1.1"
+  version: "1.2"
   tags: ["testing", "conventions", "nunit", "xunit", "bdd", "best-practices"]
 ---
 
@@ -42,9 +42,11 @@ Before writing or scaffolding tests:
 
 ## General Rules
 
-- Every test method **must** express its scenario in Given/When/Then form. NUnit may carry the
-  text in `[Description]`; xUnit should express the same intent in a descriptive method name and,
-  when useful, searchable traits.
+- Read [BDD scenarios](references/bdd.md) when writing or reviewing behavior scenarios. Use domain
+  language for the action or event in `When` and describe an observable outcome in `Then`.
+- Every test method **must** express its scenario in Given/When/Then form. NUnit uses a required
+  `[Description]`. xUnit expresses the scenario in a descriptive method name and may add searchable
+  traits.
 - Test method name is the **Scenario** summary in the domain language.
 - Inside the method, use `// Arrange`, `// Act`, `// Assert` comments to separate phases.
 
@@ -194,8 +196,8 @@ public async Task RemoveTagThenQueryShouldBeEmpty()
 |---|---|---|
 | `Given:` | Yes | Initial state / preconditions |
 | `And:` | No | Additional preconditions or steps (repeatable) |
-| `When:` | Yes | The action being tested |
-| `Then:` | Yes | Expected outcome |
+| `When:` | Yes | Domain action or event that triggers the behavior |
+| `Then:` | Yes | Expected outcome observable by the actor or caller |
 | Additional `When:/Then:` | No | For multi-step behavior verification |
 | Expect list (under `Then:`) | No | Behavior-level bullets clarifying test focus when `Then` is ambiguous |
 
