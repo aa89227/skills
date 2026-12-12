@@ -1,7 +1,7 @@
 {
   "name": "csharp-best-practices",
-  "version": "2.32.0",
-  "description": "C# 14/.NET 10 baseline with conditional non-preview C# 15/.NET 11 best practices, plus dotnet CLI skills.",
+  "version": "2.33.0",
+  "description": "C# 14/.NET 10 baseline with conditional non-preview C# 15/.NET 11 best practices, dotnet CLI, and UI visual testing skills.",
   "author": {
     "name": "aa89227",
     "email": "aa89227@gmail.com",
@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "C# Best Practices",
     "shortDescription": "C# 14/.NET 10 baseline, conditional non-preview C# 15, MTP testing, and dotnet CLI workflows.",
-    "longDescription": "A collection of C#/.NET skills covering modern C# 14 language features, conditional non-preview C# 15 features for .NET 11, performance tuning, dotnet CLI operations, project initialization, test conventions, Microsoft Testing Platform runner and CI patterns, API and MongoDB integration testing with Verify and Testcontainers, MongoDB driver patterns, Aspire resources, Playwright E2E testing, Microsoft Agent Framework, and file-based apps.",
+    "longDescription": "A collection of C#/.NET skills covering modern C# 14 language features, conditional non-preview C# 15 features for .NET 11, performance tuning, dotnet CLI operations, project initialization, test conventions, Microsoft Testing Platform runner and CI patterns, API and MongoDB integration testing with Verify and Testcontainers, MongoDB driver patterns, Aspire resources, Playwright E2E testing and UI visual testing, Microsoft Agent Framework, and file-based apps.",
     "developerName": "aa89227",
     "category": "Development",
     "defaultPrompt": [
@@ -22,7 +22,8 @@
       "Write and review C# code with modern C# 14 idioms and conditional non-preview C# 15 features",
       "Run dotnet CLI builds, tests, and publishes with structured output",
       "Configure Microsoft Testing Platform runners, extensions, and CI reporting",
-      "Design MongoDB, API, and Playwright E2E tests with Testcontainers and Verify"
+      "Design MongoDB, API, and Playwright E2E tests with Testcontainers and Verify",
+      "Define and verify visual checkpoints for multistep UI tests"
     ]
   },
   "skills": "./skills/"
